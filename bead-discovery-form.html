@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Discovery Form | Bead Making School</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0878F8;
+            --primary-light: #22C7F8;
+            --secondary: #0B3A75;
+            --dark: #0f0a1c;
+            --light: #f8f9fa;
+            --gray: #6c757d;
+            --bg-gradient: linear-gradient(135deg, #031c3c 0%, #0878F8 100%);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+        }
+
+        .glass-panel {
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 3rem;
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glass-panel::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(to right, #fff, #e0e0e0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.subtitle {
+            color: #d1d5db;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            margin-bottom: 2.5rem;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-light), var(--secondary));
+            width: 14.28%;
+            border-radius: 10px;
+            transition: width 0.4s ease;
+        }
+
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            color: #9ca3af;
+        }
+
+        /* Form Steps */
+        .form-step {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .form-step.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h2.step-title {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        h2.step-title i {
+            color: var(--secondary);
+        }
+
+        /* Inputs */
+        .form-group {
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #e5e7eb;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            background: rgba(0, 0, 0, 0.3);
+            box-shadow: 0 0 0 4px rgba(8, 120, 248, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Checkboxes & Radios */
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .checkbox-item {
+            position: relative;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .checkbox-item input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+        }
+
+        .checkbox-item .checkmark {
+            height: 24px;
+            width: 24px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            margin-right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .checkbox-item:hover .checkmark {
+            background-color: rgba(255, 255, 255, 0.15);
+        }
+
+        .checkbox-item input:checked ~ .checkmark {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .checkbox-item .checkmark::after {
+            content: "\f00c";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            color: white;
+            font-size: 12px;
+            display: none;
+        }
+
+        .checkbox-item input:checked ~ .checkmark::after {
+            display: block;
+        }
+
+        .checkbox-item .label-text {
+            color: #d1d5db;
+            font-size: 0.95rem;
+            transition: color 0.2s ease;
+        }
+        
+        .checkbox-item input:checked ~ .label-text {
+            color: white;
+            font-weight: 500;
+        }
+
+        /* Buttons */
+        .btn-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2.5rem;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            border: none;
+        }
+
+        .btn-prev {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .btn-prev:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-next, .btn-submit {
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            color: white;
+            flex: 1;
+            box-shadow: 0 4px 15px rgba(8, 120, 248, 0.3);
+        }
+
+        .btn-next:hover, .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(8, 120, 248, 0.4);
+        }
+
+        .btn-submit {
+            display: none;
+        }
+        
+        .other-input-container {
+            margin-top: 10px;
+            display: none;
+        }
+
+        /* Status messages */
+        #status-message {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+            display: none;
+            font-weight: 500;
+        }
+
+        .status-success {
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #34d399;
+        }
+
+        .status-error {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #f87171;
+        }
+
+        /* Loading spinner */
+        .spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 600px) {
+            .glass-panel { padding: 2rem 1.5rem; }
+            h1 { font-size: 2rem; }
+            .btn-group { flex-direction: column-reverse; }
+            .btn-prev, .btn-next, .btn-submit { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="glass-panel">
+            <div style="margin-bottom: 1.5rem; text-align: center;">
+                <img src="color@6x.png" alt="Q4I LTD Logo" style="max-height: 75px; width: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));">
+            </div>
+            <h1 style="text-align: center;">Website Discovery Form</h1>
+            <p class="subtitle" style="text-align: center;">Help us understand your vision, requirements, and goals for the Bead Making School & Shop website.</p>
+
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+                <div class="step-indicator">
+                    <span id="step-text">Step 1 of 7</span>
+                    <span id="step-name">Business Overview</span>
+                </div>
+            </div>
+
+            <form id="discoveryForm">
+                <!-- STEP 1: Business Overview -->
+                <div class="form-step active" data-step="1" data-title="Business Overview">
+                    <h2 class="step-title"><i class="fa-solid fa-store"></i> 1. Business Overview</h2>
+                    
+                    <div class="form-group">
+                        <label for="businessName">Business Name</label>
+                        <input type="text" id="businessName" name="businessName" placeholder="Enter your business name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="businessDescription">Brief Description</label>
+                        <p style="font-size: 0.85rem; color: #9ca3af; margin-bottom: 0.5rem;">What exactly do you do, and what inspired you to start this bead-making school/business?</p>
+                        <textarea id="businessDescription" name="businessDescription" placeholder="Tell us your story..." required></textarea>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Training & School Section -->
+                <div class="form-step" data-step="2" data-title="Training & School">
+                    <h2 class="step-title"><i class="fa-solid fa-graduation-cap"></i> 2. Training & School Section</h2>
+                    
+                    <div class="form-group">
+                        <label for="courseDetails">Course Details</label>
+                        <p style="font-size: 0.85rem; color: #9ca3af; margin-bottom: 0.5rem;">List the training courses you offer (Name, skill level, price, duration, what students learn).</p>
+                        <textarea id="courseDetails" name="courseDetails" placeholder="e.g., Beginners Bead Making | Entry Level | $50 | 2 weeks..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Course Format</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="courseFormat[]" value="In-person (Physical)">
+                                <span class="checkmark"></span>
+                                <span class="label-text">In-person (Physical)</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="courseFormat[]" value="Online">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Online</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="courseFormat[]" value="Hybrid (Both)">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Hybrid (Both)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Student Experience: What should students be able to do on the website?</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="studentExperience[]" value="Register and pay for training">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Register and pay</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="studentExperience[]" value="Access/Download training materials">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Access materials</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="studentExperience[]" value="Watch training videos">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Watch videos</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="studentExperience[]" value="Earn/Download certificates">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Earn certificates</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="enrollmentDetails">Enrollment Details</label>
+                        <p style="font-size: 0.85rem; color: #9ca3af; margin-bottom: 0.5rem;">What specific information do you need to collect from students when they register?</p>
+                        <textarea id="enrollmentDetails" name="enrollmentDetails" placeholder="e.g., Name, Phone, Email, Address, Prior Experience..."></textarea>
+                    </div>
+                </div>
+
+                <!-- STEP 3: Shop & E-commerce -->
+                <div class="form-step" data-step="3" data-title="Shop & E-commerce">
+                    <h2 class="step-title"><i class="fa-solid fa-cart-shopping"></i> 3. Shop & E-commerce</h2>
+                    
+                    <div class="form-group">
+                        <label>What will you sell?</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="productsToSell[]" value="Raw beads & materials">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Raw beads & materials</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="productsToSell[]" value="Bead-making tools">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Bead-making tools</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="productsToSell[]" value="DIY Bead Kits">
+                                <span class="checkmark"></span>
+                                <span class="label-text">DIY Bead Kits</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="productsToSell[]" value="Finished jewelry pieces">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Finished jewelry pieces</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="productsToSell[]" value="Training materials">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Training materials</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="materialsToolsInfo">For Materials & Tools</label>
+                        <p style="font-size: 0.85rem; color: #9ca3af; margin-bottom: 0.5rem;">Are items sold individually, in kits, or both? Do you offer volume/bulk discounts?</p>
+                        <textarea id="materialsToolsInfo" name="materialsToolsInfo"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="finishedJewelryInfo">For Finished Jewelry</label>
+                        <p style="font-size: 0.85rem; color: #9ca3af; margin-bottom: 0.5rem;">What styles do you offer? Are these unique, one-off pieces, or can they be custom-made to order?</p>
+                        <textarea id="finishedJewelryInfo" name="finishedJewelryInfo"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Product Readiness: Do you currently have professional photography and pricing ready?</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="radio" name="productReadiness" value="Yes">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Yes, ready to go</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="radio" name="productReadiness" value="No">
+                                <span class="checkmark"></span>
+                                <span class="label-text">No, still working on it</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 4: Payment & Fulfillment -->
+                <div class="form-step" data-step="4" data-title="Payment & Fulfillment">
+                    <h2 class="step-title"><i class="fa-solid fa-credit-card"></i> 4. Payment & Fulfillment</h2>
+                    
+                    <div class="form-group">
+                        <label>Preferred Payment Gateways</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="paymentGateways[]" value="RexPay" checked>
+                                <span class="checkmark"></span>
+                                <span class="label-text">RexPay</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Fulfillment Options</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="fulfillmentOptions[]" value="Delivery/Shipping">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Delivery/Shipping</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="fulfillmentOptions[]" value="In-store Pickup">
+                                <span class="checkmark"></span>
+                                <span class="label-text">In-store Pickup</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="policiesInfo">Policies</label>
+                        <p style="font-size: 0.85rem; color: #9ca3af; margin-bottom: 0.5rem;">Do you have existing shipping and return policies we can add to the site?</p>
+                        <textarea id="policiesInfo" name="policiesInfo"></textarea>
+                    </div>
+                </div>
+
+                <!-- STEP 5: Website Vision & Launch -->
+                <div class="form-step" data-step="5" data-title="Vision & Launch">
+                    <h2 class="step-title"><i class="fa-solid fa-rocket"></i> 5. Website Vision & Technical Launch</h2>
+                    
+                    <div class="form-group">
+                        <label for="primaryGoal">Primary Goal</label>
+                        <p style="font-size: 0.85rem; color: #9ca3af; margin-bottom: 0.5rem;">What is the number one thing you want this website to achieve for your business?</p>
+                        <textarea id="primaryGoal" name="primaryGoal"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="requiredPages">Required Pages</label>
+                        <p style="font-size: 0.85rem; color: #9ca3af; margin-bottom: 0.5rem;">e.g., Home, About Us, Courses, Shop, Contact, Student Registration, Gallery</p>
+                        <input type="text" id="requiredPages" name="requiredPages" placeholder="List the pages you think you need">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="inspirationLinks">Inspiration</label>
+                        <p style="font-size: 0.85rem; color: #9ca3af; margin-bottom: 0.5rem;">Please provide links to 2–3 websites you like and tell us what you appreciate about them.</p>
+                        <textarea id="inspirationLinks" name="inspirationLinks"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="technicalSetup">Technical Setup</label>
+                        <p style="font-size: 0.85rem; color: #9ca3af; margin-bottom: 0.5rem;">Do you already have a preferred domain name or web hosting plan?</p>
+                        <textarea id="technicalSetup" name="technicalSetup"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="timeline">Timeline</label>
+                        <p style="font-size: 0.85rem; color: #9ca3af; margin-bottom: 0.5rem;">When are you hoping to launch this website?</p>
+                        <input type="text" id="timeline" name="timeline" placeholder="e.g., Next month, Q3 2024...">
+                    </div>
+                </div>
+
+                <!-- STEP 6: Brand Assets -->
+                <div class="form-step" data-step="6" data-title="Brand Assets">
+                    <h2 class="step-title"><i class="fa-solid fa-image"></i> 6. Brand Assets</h2>
+                    
+                    <div class="form-group">
+                        <label>Please check off the materials you currently have ready for the website:</label>
+                        <div class="checkbox-group">
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="brandAssets[]" value="Logo & Brand Colors">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Logo & Brand Colors</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="brandAssets[]" value="Business & Professional Photos">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Business & Professional Photos</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="brandAssets[]" value="Training Pictures / Videos">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Training Pictures / Videos</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="brandAssets[]" value="Client / Student Testimonials">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Client / Student Testimonials</span>
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="brandAssets[]" value="Social Media Links">
+                                <span class="checkmark"></span>
+                                <span class="label-text">Social Media Links</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- STEP 7: Additional Requirements -->
+                <div class="form-step" data-step="7" data-title="Additional Requirements">
+                    <h2 class="step-title"><i class="fa-solid fa-asterisk"></i> 7. Additional Requirements</h2>
+                    
+                    <div class="form-group">
+                        <label>Social Media Services</label>
+                        <div class="checkbox-group" style="margin-bottom: 1.5rem;">
+                            <label class="checkbox-item" style="width: 100%; max-width: none;">
+                                <input type="checkbox" name="socialMediaService" value="Yes, I am interested">
+                                <span class="checkmark"></span>
+                                <span class="label-text">We also offer Social Media Content Creation! Check this box if you're interested in learning more.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="additionalInfo">Is there absolutely anything else you want this website to be able to do that wasn't mentioned above?</label>
+                        <textarea id="additionalInfo" name="additionalInfo" placeholder="Any special requests or features?"></textarea>
+                    </div>
+                </div>
+
+                <!-- Anti-Spam Honeypot (Hidden from real users, but bots will fill it out) -->
+                <input type="text" name="website_url_check" style="display:none !important" tabindex="-1" autocomplete="off">
+
+                <div class="btn-group">
+                    <button type="button" class="btn btn-prev" id="prevBtn" style="display: none;"><i class="fa-solid fa-arrow-left"></i> Previous</button>
+                    <button type="button" class="btn btn-next" id="nextBtn">Next <i class="fa-solid fa-arrow-right"></i></button>
+                    <button type="submit" class="btn btn-submit" id="submitBtn">
+                        Submit Form 
+                        <i class="fa-solid fa-paper-plane" id="submitIcon"></i>
+                        <div class="spinner" id="submitSpinner"></div>
+                    </button>
+                </div>
+
+                <div id="status-message"></div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('discoveryForm');
+            const steps = document.querySelectorAll('.form-step');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const submitBtn = document.getElementById('submitBtn');
+            const progress = document.getElementById('progress');
+            const stepText = document.getElementById('step-text');
+            const stepName = document.getElementById('step-name');
+            const statusMessage = document.getElementById('status-message');
+            
+            // Payment Gateway logic simplified (Only RexPay)
+
+            let currentStep = 0;
+            const totalSteps = steps.length;
+
+            function updateForm() {
+                // Hide all steps
+                steps.forEach(step => step.classList.remove('active'));
+                
+                // Show current step
+                steps[currentStep].classList.add('active');
+                
+                // Update Progress Bar
+                const progressPercentage = ((currentStep + 1) / totalSteps) * 100;
+                progress.style.width = `${progressPercentage}%`;
+                
+                // Update Step Text
+                stepText.textContent = `Step ${currentStep + 1} of ${totalSteps}`;
+                stepName.textContent = steps[currentStep].dataset.title;
+
+                // Toggle buttons
+                prevBtn.style.display = currentStep > 0 ? 'inline-flex' : 'none';
+                
+                if (currentStep === totalSteps - 1) {
+                    nextBtn.style.display = 'none';
+                    submitBtn.style.display = 'inline-flex';
+                } else {
+                    nextBtn.style.display = 'inline-flex';
+                    submitBtn.style.display = 'none';
+                }
+            }
+
+            function validateStep() {
+                const inputs = steps[currentStep].querySelectorAll('input[required], textarea[required]');
+                let isValid = true;
+                
+                inputs.forEach(input => {
+                    if (!input.value.trim()) {
+                        isValid = false;
+                        input.style.borderColor = '#ef4444';
+                        // Add shake animation
+                        input.classList.add('shake');
+                        setTimeout(() => input.classList.remove('shake'), 500);
+                    } else {
+                        input.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                    }
+                });
+                
+                return isValid;
+            }
+
+            nextBtn.addEventListener('click', () => {
+                if (validateStep()) {
+                    currentStep++;
+                    updateForm();
+                }
+            });
+
+            prevBtn.addEventListener('click', () => {
+                currentStep--;
+                updateForm();
+            });
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                if (!validateStep()) return;
+
+                // Loading state
+                const submitIcon = document.getElementById('submitIcon');
+                const submitSpinner = document.getElementById('submitSpinner');
+                
+                submitBtn.disabled = true;
+                submitIcon.style.display = 'none';
+                submitSpinner.style.display = 'block';
+                statusMessage.style.display = 'none';
+
+                try {
+                    const formData = new FormData(form);
+                    
+                    const response = await fetch('process_bead_form.php', {
+                        method: 'POST',
+                        body: formData
+                    });
+                    
+                    let result;
+                    try {
+                        result = await response.json();
+                    } catch (e) {
+                        throw new Error(`Server returned an invalid response (HTTP ${response.status}). PHP might not be running correctly on the server.`);
+                    }
+                    
+                    statusMessage.style.display = 'block';
+                    
+                    if (response.ok && result.success) {
+                        statusMessage.className = 'status-success';
+                        statusMessage.innerHTML = '<i class="fa-solid fa-circle-check"></i> Form submitted successfully! We will get back to you soon.';
+                        form.reset();
+                        currentStep = 0;
+                        updateForm();
+                    } else {
+                        statusMessage.className = 'status-error';
+                        statusMessage.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> Error: ${result.message || 'Unknown error occurred'}`;
+                    }
+                } catch (error) {
+                    statusMessage.style.display = 'block';
+                    statusMessage.className = 'status-error';
+                    statusMessage.innerHTML = `<i class="fa-solid fa-circle-exclamation"></i> ${error.message}`;
+                    console.error('Submission error:', error);
+                } finally {
+                    submitBtn.disabled = false;
+                    submitIcon.style.display = 'inline-block';
+                    submitSpinner.style.display = 'none';
+                }
+            });
+            
+            // Clear error styling on input
+            const requiredInputs = document.querySelectorAll('input[required], textarea[required]');
+            requiredInputs.forEach(input => {
+                input.addEventListener('input', () => {
+                    input.style.borderColor = 'rgba(255, 255, 255, 0.1)';
+                });
+            });
+        });
+    </script>
+</body>
+</html>

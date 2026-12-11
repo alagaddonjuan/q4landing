@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-WCHY1383KX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-WCHY1383KX');
+    </script>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Basic SEO Meta Tags -->
+    <link rel="icon" type="image/png" href="assets/img/logo.png">
+    <title>Q4I LIMITED - Building the Digital Infrastructure of Tomorrow</title>
+    <meta name="description" content="Q4I LIMITED is a dynamic software company dedicated to powering business progress. We build digital infrastructure, offering innovative software, advanced PoS hardware, secure hosting, and digital payment solutions.">
+    <meta name="keywords" content="Q4I LIMITED, software development, point-of-sale systems, PoS hardware, secure web hosting, WHMCS, digital payments, CRM automation, USSD banking services, Lagos technology company, IT infrastructure">
+    <meta name="author" content="Q4I LIMITED">
+    <meta name="robots" content="index, follow">
+    <meta name="language" content="English">
+
+    <!-- Open Graph Meta Tags (Facebook, LinkedIn, WhatsApp, etc.) -->
+    <meta property="og:title" content="Q4I LIMITED - Comprehensive Technological Solutions">
+    <meta property="og:description" content="Powering business progress with custom software, advanced PoS hardware, secure hosting, and digital payment systems.">
+    <!-- Make sure to replace the image link with the absolute URL once hosted, e.g., https://q4iltd.com/color@6x.png -->
+    <meta property="og:image" content="color@6x.png">
+    <meta property="og:url" content="https://q4iltd.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Q4I LIMITED">
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Q4I LIMITED - Digital Infrastructure & Tech Solutions">
+    <meta name="twitter:description" content="Powering business progress with comprehensive technological solutions, secure hosting, and PoS systems.">
+    <meta name="twitter:image" content="color@6x.png">
+    <meta name="twitter:site" content="@q4international">
+
+    <!-- Theme & Fonts -->
+    <link href="assets/fonts/font-awesome.css" rel="stylesheet" type="text/css">
+    <link href="assets/fonts/elegant-fonts.css" rel="stylesheet" type="text/css">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:400,700" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@900&family=Michroma&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/magnific-popup.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/style.css" type="text/css">
+
+    <style>
+        /* Q4i Brand Color System Variables */
+        :root {
+            --primary: #0878F8;
+            --secondary: #0B3A75;
+            --info: #22C7F8;
+            --success: #108981;
+            --warning: #F59E0B;
+            --error: #EF4444;
+            --bg-main: #F8FAFC;
+            --surface: #FFFFFF;
+            --text-main: #1F2937;
+            --text-muted: #64748B;
+        }
+
+        body { 
+            background-color: var(--bg-main); 
+            color: var(--text-main);
+        }
+        
+        h1, h2, h3, h4, h5, h6 { color: var(--secondary); }
+        p { color: var(--text-muted); }
+        a { color: var(--primary); }
+        
+        .modal-content { background-color: var(--surface); }
+        
+        /* Custom Overrides for Q4i Brand */
+        .btn, .btn-default { background-color: var(--primary); color: #fff; border: none; }
+        .btn:hover { background-color: var(--secondary); color: #fff; }
+        
+        /* INCREASED LOGO SIZE */
+        .brand img { max-height: 100px; width: auto; } 
+        
+        .social-icons a i { transition: 0.3s; }
+        .social-icons a:hover i { color: var(--primary); }
+        
+        /* TEXT VISIBILITY FIXES */
+        p { color: #111827; font-weight: 500; } /* Darker paragraph text */
+        
+        .company-bio {
+            max-width: 800px;
+            margin: 25px auto;
+            font-size: 18px; /* Slightly larger text */
+            line-height: 1.8;
+            color: #000000; /* Pure black for max contrast */
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.85); /* Light frosted box behind text */
+            padding: 20px 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05); /* Soft shadow to lift it off the background */
+        }
+
+        /* Custom Logo Font Match */
+        /* Removed .brand-text-match */
+        
+        .bar-active { background-color: var(--primary) !important; }
+
+        .partners-carousel {
+            overflow: hidden;
+            white-space: nowrap;
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.85);
+            padding: 20px 0;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            position: relative;
+        }
+        
+        .partners-carousel::before,
+        .partners-carousel::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 50px;
+            height: 100%;
+            z-index: 2;
+        }
+        .partners-carousel::before {
+            left: 0;
+            background: linear-gradient(to right, rgba(255,255,255,1), rgba(255,255,255,0));
+            border-top-left-radius: 12px;
+            border-bottom-left-radius: 12px;
+        }
+        .partners-carousel::after {
+            right: 0;
+            background: linear-gradient(to left, rgba(255,255,255,1), rgba(255,255,255,0));
+            border-top-right-radius: 12px;
+            border-bottom-right-radius: 12px;
+        }
+
+        .partners-track {
+            display: inline-block;
+            animation: scroll-partners 25s linear infinite;
+        }
+        
+        .partners-carousel:hover .partners-track {
+            animation-play-state: paused;
+        }
+
+        @keyframes scroll-partners {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); } /* Scrolls half the track (the duplicated part) */
+        }
+
+        .partner-logo {
+            display: inline-block;
+            max-height: 40px;
+            margin: 0 35px;
+            vertical-align: middle;
+            opacity: 0.5;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            z-index: 20;
+        }
+        .partner-logo:hover {
+            opacity: 1 !important;
+            transform: scale(1.1) translateY(-5px);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page-wrapper">
+    <header>
+        <div class="brand animate"><a href="#"><img src="color@6x.png" style="width: auto;" alt="Q4I LIMITED"></a></div>
+        <nav>
+            <ul class="navigation animate">
+                <li><a href="" data-toggle="modal" data-target="#modal-about-us">About Us</a></li>
+                <li><a href="" data-toggle="modal" data-target="#modal-services">Services</a></li>
+                <li><a href="" data-toggle="modal" data-target="#modal-contact-us">Contact</a></li>
+                <li><a href="usf3.html" style="color: var(--warning); font-weight: bold;">USF 3.0</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <div class="content-wrapper">
+        <div class="content-main animate">
+            <div class="container">
+                <!-- Removed Q4 Text and Countdown Timer -->
+                <h2 style="color: var(--secondary); font-weight: 600; margin-bottom: 20px; margin-top: 15px; font-family: 'Michroma', sans-serif; font-size: 22px;">Building the Digital Infrastructure of Tomorrow</h2>
+                
+                <p class="company-bio">
+                    Q4 is a dynamic software company dedicated to powering business progress with comprehensive technological solutions. We build the digital infrastructure behind modern enterprises, offering a suite of services that includes innovative software, advanced hardware, secure hosting, and efficient point-of-sale systems. Our expertise extends to robust digital payment solutions, ensuring a seamless and secure operational environment for businesses.
+                </p>
+
+                <!-- Partners Section -->
+                <div class="partners-section" style="margin-top: 40px; text-align: center;">
+                    <h3 style="color: var(--secondary); font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 15px;">Trusted By</h3>
+                    <div class="partners-carousel">
+                        <div class="partners-track">
+                            <!-- Original Set -->
+                            <img src="assets/img/partners/media_1786869914516.jpg" alt="Modern Lottery" class="partner-logo">
+                            <img src="assets/img/partners/media_1786869914522.jpg" alt="Kozen" class="partner-logo">
+                            <img src="assets/img/partners/media_1786869914536.png" alt="NetPlusDotCom" class="partner-logo">
+                            <img src="assets/img/partners/media_1786869914568.png" alt="Omni" class="partner-logo">
+                            <img src="assets/img/partners/media_1786869914605.jpg" alt="Urovo" class="partner-logo">
+                            <img src="assets/img/partners/media_1786871189450.png" alt="Africa's Talking" class="partner-logo">
+                            <img src="assets/img/partners/media_1786871189471.png" alt="Rexpay" class="partner-logo">
+                            <img src="assets/img/partners/tecvibes.png" alt="Tecvibes" class="partner-logo">
+                            <img src="assets/img/partners/media_1786964167195.png" alt="Zenith" class="partner-logo">
+                            <img src="assets/img/partners/media_1786964167294.png" alt="Loolas POD" class="partner-logo">
+                            <img src="assets/img/partners/media_1786964167328.jpg" alt="Western Lotto" class="partner-logo">
+                            <img src="assets/img/partners/media_1786964167445.png" alt="Ho+Co" class="partner-logo">
+                            <img src="assets/img/partners/media_1786964167468.jpg" alt="IGI" class="partner-logo">
+                            
+                            <!-- Duplicated Set for infinite loop -->
+                            <img src="assets/img/partners/media_1786869914516.jpg" alt="Modern Lottery" class="partner-logo">
+                            <img src="assets/img/partners/media_1786869914522.jpg" alt="Kozen" class="partner-logo">
+                            <img src="assets/img/partners/media_1786869914536.png" alt="NetPlusDotCom" class="partner-logo">
+                            <img src="assets/img/partners/media_1786869914568.png" alt="Omni" class="partner-logo">
+                            <img src="assets/img/partners/media_1786869914605.jpg" alt="Urovo" class="partner-logo">
+                            <img src="assets/img/partners/media_1786871189450.png" alt="Africa's Talking" class="partner-logo">
+                            <img src="assets/img/partners/media_1786871189471.png" alt="Rexpay" class="partner-logo">
+                            <img src="assets/img/partners/tecvibes.png" alt="Tecvibes" class="partner-logo">
+                            <img src="assets/img/partners/media_1786964167195.png" alt="Zenith" class="partner-logo">
+                            <img src="assets/img/partners/media_1786964167294.png" alt="Loolas POD" class="partner-logo">
+                            <img src="assets/img/partners/media_1786964167328.jpg" alt="Western Lotto" class="partner-logo">
+                            <img src="assets/img/partners/media_1786964167445.png" alt="Ho+Co" class="partner-logo">
+                            <img src="assets/img/partners/media_1786964167468.jpg" alt="IGI" class="partner-logo">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="background-wrapper">
+            <div id="background-content"></div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="social-icons animate">
+            <a href="https://www.facebook.com/share/17V6EsfSdJ/" target="_blank" title="Facebook"><i class="fa fa-facebook"></i></a>
+            <a href="https://www.instagram.com/q4international?igsh=MXh1N3BneXZiODhlMQ==" target="_blank" title="Instagram"><i class="fa fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/company/q4iltd" target="_blank" title="LinkedIn"><i class="fa fa-linkedin"></i></a>
+            <a href="https://www.threads.com/@q4international" target="_blank" title="Threads"><i class="fa fa-hashtag"></i></a>
+            <a href="https://www.tiktok.com/@q4ilimited?lang=en" target="_blank" title="TikTok"><i class="fa fa-video-camera"></i></a>
+        </div>
+        <div style="text-align: center; margin-top: 15px; position: relative; z-index: 10;">
+          <a href="privacy.html" style="color: var(--text-muted); font-size: 14px; text-decoration: underline;">Privacy Policy</a> 
+        </div>
+        <div style="text-align: center; margin-top: 8px; position: relative; z-index: 10;">
+          © 2026 Q4I LIMITED | NO 10A DOLO OYEKAN STREET, LEKKI PHASE 1, LAGOS, 106104 | <a href="tel:+2349045936806" style="color: inherit;">+234 904 593 6806</a> (Calls &amp; WhatsApp) | <a href="tel:+2349040225843" style="color: inherit;">+234 904 022 5843</a> (Calls Only)
+        </div>
+    </footer>
+</div>
+
+<!-- WhatsApp Live Chat Widget -->
+<!-- <a href="https://wa.me/2349045936806" class="whatsapp-float" target="_blank" title="Chat with us on WhatsApp">
+    <img src="assets/img/whatsapp_3d.png" alt="WhatsApp" style="width: 70px; height: 70px; filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2));">
+</a> -->
+
+<script type="text/javascript">(function(){d=document;s=d.createElement("script");s.src="https://crm.q4iltd.com/prchat/Chatbot_Controller/widget/8e3e1d4f05b67e63abbe7ab984962186";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
+<style>
+.whatsapp-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: block;
+}
+.whatsapp-float:hover {
+    transform: scale(1.1) translateY(-5px);
+}
+</style>
+
+<!-- Modal About Us -->
+<div class="modal fade" id="modal-about-us" tabindex="-1" role="dialog" aria-labelledby="modal-about-us-label">
+    <div class="modal-dialog" role="document">
+        <div class="container">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color: #0878F8;"> 
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h2 class="modal-title" id="modal-about-us-label" style="color: #fff;">About Us</h2>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-5 col-sm-5">
+                            <section>
+                                <h3>Our Core Team</h3>
+                                <div class="row">
+                                    <div class="col-md-6 col-sm-6">
+                                        <div class="person">
+                                            <h4>Michael Alaga</h4>
+                                            <h5>Project Manager & Full-Stack Engineer</h5>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">
+                                        <div class="person">
+                                            <h4>Lawal</h4>
+                                            <h5>Hardware & Systems Engineer</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 col-sm-6">
+                                        <div class="person">
+                                            <h4>Tobi Ezekeil</h4>
+                                            <h5>Business Development Manager</h5>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">
+                                        <div class="person">
+                                            <h4>Adeniran Adebambo</h4>
+                                            <h5>Motion & Graphic Designer</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 col-sm-6">
+                                        <div class="person">
+                                            <h4>Ololade Adelani</h4>
+                                            <h5>Business Operations Coordinator</h5>
+                                        </div>
+                                    </div>
+                                </div>
+                            </section>
+                        </div>
+                        <div class="col-md-7 col-sm-7">
+                            <section>
+                                <h3>Who We Are</h3>
+                                <p>Q4I Limited is a specialized technology firm driven by a team of expert engineers and operators dedicated to optimizing modern business environments. We deliver end-to-end solutions, ranging from the integration of complex web hosting infrastructures to the deployment and maintenance of extensive Point of Sale terminal networks.</p>
+                                <p>Our comprehensive operations seamlessly bridge the gap between robust back-end API ecosystems and the physical hardware that merchants rely on daily. From concept to execution, we build, host, and manage the digital foundations of your enterprise.</p>
+                            </section>
+                            <section>
+                                <h3>Our Capabilities</h3>
+                                <div class="skill">
+                                    <h4>Software & API Development</h4>
+                                    <aside>95%</aside>
+                                    <figure class="bar">
+                                        <div class="bar-active" style="width: 95%;"></div>
+                                        <div class="bar-background"></div>
+                                    </figure>
+                                </div>
+                                <div class="skill">
+                                    <h4>PoS Hardware & Maintenance</h4>
+                                    <aside>90%</aside>
+                                    <figure class="bar">
+                                        <div class="bar-active" style="width: 90%;"></div>
+                                        <div class="bar-background"></div>
+                                    </figure>
+                                </div>
+                                <div class="skill">
+                                    <h4>Secure Reseller Hosting</h4>
+                                    <aside>85%</aside>
+                                    <figure class="bar">
+                                        <div class="bar-active" style="width: 85%;"></div>
+                                        <div class="bar-background"></div>
+                                    </figure>
+                                </div>
+                            </section>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Services -->
+<div class="modal fade" id="modal-services" tabindex="-1" role="dialog" aria-labelledby="modal-services-label">
+    <div class="modal-dialog" role="document">
+        <div class="container">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color: #22C7F8;"> 
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h2 class="modal-title" id="modal-services-label" style="color: #fff;">Our Services</h2>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-md-4 col-sm-4">
+                            <div class="box">
+                                <div class="icon" style="border: none; background: transparent; height: auto;"><img src="assets/img/software_3d.png" alt="Innovative Software" style="width: 80px; height: 80px; filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.1));"></div>
+                                <h3>Innovative Software</h3>
+                                <p>Custom full-stack web applications, backend systems, and conversational API integrations.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-4">
+                            <div class="box">
+                                <div class="icon" style="border: none; background: transparent; height: auto;"><img src="assets/img/hosting_3d.png" alt="Secure Hosting" style="width: 80px; height: 80px; filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.1));"></div>
+                                <h3><a href="https://host.q4iltd.com/" target="_blank">Secure Hosting</a></h3>
+                                <p>Comprehensive WHMCS reseller infrastructure and digital asset management for modern enterprises.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-4">
+                            <div class="box">
+                                <div class="icon" style="border: none; background: transparent; height: auto;"><img src="assets/img/pos_3d.png" alt="PoS & Hardware" style="width: 80px; height: 80px; filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.1));"></div>
+                                <h3>PoS & Hardware</h3>
+                                <p>Diagnostic workflows, hardware deployment, and maintenance of Point of Sale terminals.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-4">
+                            <div class="box">
+                                <div class="icon" style="border: none; background: transparent; height: auto;"><img src="assets/img/ussd_3d.png" alt="USSD Services" style="width: 80px; height: 80px; filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.1));"></div>
+                                <h3><a href="https://ussd.q4iltd.com/" target="_blank">USSD Services</a></h3>
+                                <p>Reliable and fast USSD banking and communication architectures.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-4">
+                            <div class="box">
+                                <div class="icon" style="border: none; background: transparent; height: auto;"><img src="assets/img/crm_3d.png" alt="CRM Automation" style="width: 80px; height: 80px; filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.1));"></div>
+                                <h3><a href="https://crm.q4iltd.com/" target="_blank">Custom CRM Automation</a></h3>
+                                <p>We offer customized CRM automation services tailored exactly to your operational workflows.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-4">
+                            <div class="box">
+                                <div class="icon" style="border: none; background: transparent; height: auto;"><img src="assets/img/payment_3d.png" alt="Digital Payments" style="width: 80px; height: 80px; filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.1));"></div>
+                                <h3><a href="https://pay.q4iltd.com/merchant/login" target="_blank">Digital Payments</a></h3>
+                                <p>Robust transaction routing and secure digital payment compliance solutions.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-4">
+                            <div class="box">
+                                <div class="icon" style="border: none; background: transparent; height: auto;"><img src="assets/img/commerce_3d.png" alt="Social Commerce" style="width: 80px; height: 80px; filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.1));"></div>
+                                <h3><a href="https://pay.q4iltd.com/vendor/login" target="_blank">Social Commerce</a></h3>
+                                <p>Empowering vendors with seamless digital storefronts and integrated payment capabilities.</p>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-4">
+                            <div class="box">
+                                <div class="icon" style="border: none; background: transparent; height: auto;"><img src="assets/img/free_tools_3d.png" alt="Free Tool Services" style="width: 80px; height: 80px; filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.1));"></div>
+                                <h3><a href="https://chrome.google.com/webstore/detail/fkfeamonkhjjjfgpahciphchfkdlgafg" target="_blank">Free Tool Services</a></h3>
+                                <p>Enhance your browsing experience with our free suite of Chrome extension tools.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Contact Us -->
+<div class="modal fade" id="modal-contact-us" tabindex="-1" role="dialog" aria-labelledby="modal-contact-us-label">
+    <div class="modal-dialog" role="document">
+        <div class="container">
+            <div class="modal-content">
+                <div class="modal-header" style="background-color: #0B3A75;"> 
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                    <h2 class="modal-title" id="modal-contact-us-label" style="color: #fff;">Contact Us</h2>
+                </div>
+                <div class="modal-body" style="padding-top: 40px;">
+                    <section>
+                        <div class="row">
+                            <div class="col-md-4 col-sm-4">
+                                <h3>Address & Info</h3>
+                                <address>
+                                    <strong>Q4I LIMITED</strong><br><br>
+                                    <strong>Nigeria Office:</strong><br>
+                                    10A Dolo Oyekan St, Lekki Phase 1<br>
+                                    106104, Lagos<br>
+                                    <br>
+                                    <strong>US Office:</strong><br>
+                                    800 Ingleside Avenue, Suite C2<br>
+                                    Catonsville MD 21228<br>
+                                    <br>
+                                    <strong>Office Lines:</strong><br>
+                                    <a href="tel:+2349045936806">+234 904 593 6806</a> (Calls &amp; <a href="https://wa.me/2349045936806" target="_blank">WhatsApp</a>)<br>
+                                    <a href="tel:+2349040225843">+234 904 022 5843</a> (Calls Only)
+                                </address>
+                            </div>
+                            <div class="col-md-8 col-sm-8">
+                                <h3>Send us a Message</h3>
+                                <form id="form-contact" method="post" class="form clearfix inputs-underline">
+                                    <div class="row">
+                                        <div class="col-md-6 col-sm-6">
+                                            <div class="form-group">
+                                                <input type="text" class="form-control" id="form-contact-name" name="name" placeholder="Your Name" required>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-6 col-sm-6">
+                                            <div class="form-group">
+                                                <input type="email" class="form-control" id="form-contact-email" name="email" placeholder="Your Email" required>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12">
+                                            <div class="form-group">
+                                                <textarea class="form-control" id="form-contact-message" rows="5" name="message" placeholder="Your Message" required></textarea>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="form-group clearfix">
+                                        <button type="submit" class="btn pull-right btn-default btn-framed btn-rounded" id="form-contact-submit">Send Message</button>
+                                    </div>
+                                    <div class="form-contact-status"></div>
+                                </form>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="assets/js/jquery-2.2.1.min.js"></script>
+<script src="assets/bootstrap/js/bootstrap.min.js"></script>
+<script src="assets/js/jquery.validate.min.js"></script>
+<script src="assets/js/jquery.magnific-popup.min.js"></script>
+<script src="assets/js/jquery.plugin.min.js"></script>
+<script src="assets/js/jquery.countdown.min.js"></script>
+<script src="assets/js/blockrain.jquery.min.js"></script>
+<script src="assets/js/custom.js"></script>
+
+<script>
+    window.BlockrainThemes = {
+        'my': {
+            background: '#F8FAFC',
+            backgroundGrid: null,
+            primary: null,
+            secondary: null,
+            stroke: null,
+            innerStroke: null,
+            blocks: {
+                line:     '#0878F8', 
+                square:   '#0B3A75', 
+                arrow:    '#22C7F8', 
+                rightHook:'#108981', 
+                leftHook: '#F59E0B', 
+                rightZag: '#6D5EF7', 
+                leftZag:  '#EF4444'  
+            }
+        }
+    };
+    
+    $('#background-content').blockrain({
+        theme: "my",
+        blockWidth: 15,
+        speed: 30,
+        autoplay: true,
+        autoplayRestart: true
+    });
+</script>
+
+</body>
+</html>
