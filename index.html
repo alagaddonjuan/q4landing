@@ -46,6 +46,7 @@
     <link rel="stylesheet" href="assets/bootstrap/css/bootstrap.css" type="text/css">
     <link rel="stylesheet" href="assets/css/magnific-popup.css" type="text/css">
     <link rel="stylesheet" href="assets/css/style.css" type="text/css">
+    <link rel="stylesheet" href="assets/css/holiday-ice.css" type="text/css">
 
     <style>
         /* Q4i Brand Color System Variables */
@@ -175,13 +176,89 @@
 
 <div class="page-wrapper">
     <header>
-        <div class="brand animate"><a href="#"><img src="color@6x.png" style="width: auto;" alt="Q4I LIMITED"></a></div>
+        <div class="brand animate">
+            <a href="#">
+                <span class="q4-iced-logo-wrap" title="Click to crack the frost!">
+                    <img src="color@6x.png" style="width: auto;" alt="Q4I LIMITED">
+                    <!-- Translucent frost & icicles hugging the Q4 silhouette -->
+                    <svg class="q4-logo-frost" viewBox="0 0 200 105" preserveAspectRatio="none" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="q4LogoIce" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.58"/>
+                                <stop offset="50%" stop-color="#bae6fd" stop-opacity="0.34"/>
+                                <stop offset="100%" stop-color="#e0f2fe" stop-opacity="0.48"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Frosted ice coat following the stepped Q4 outline -->
+                        <path d="M18,6 L104,6 L104,16 L192,16 L192,86 L104,86 L104,76 L12,76 L12,26 Q12,6 28,6 Z" fill="url(#q4LogoIce)" stroke="rgba(255,255,255,0.85)" stroke-width="1.4"/>
+                        <!-- Crystalline fracture & specular glints -->
+                        <path d="M24,12 L94,12 M112,22 L182,22 M30,22 L52,44 L38,62 M136,24 L154,48 L142,72" stroke="rgba(255,255,255,0.72)" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+                        <!-- Hanging icicles along the bottom edge -->
+                        <path d="M18,76 L23,92 L28,76 M44,76 L49,89 L53,76 M76,76 L80,87 L84,76 M114,86 L120,102 L126,86 M146,86 L151,98 L156,86 M172,86 L178,100 L183,86" fill="rgba(224,247,255,0.86)" stroke="rgba(255,255,255,0.9)" stroke-width="0.9" stroke-linejoin="round"/>
+                    </svg>
+                    <!-- Santa Cap resting on the top-left corner of the Q -->
+                    <svg class="q4-santa-cap" viewBox="0 0 120 96" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="q4HatRed" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" stop-color="#ef4444"/>
+                                <stop offset="60%" stop-color="#dc2626"/>
+                                <stop offset="100%" stop-color="#991b1b"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Hat body -->
+                        <path d="M22,68 C24,34 52,14 84,18 C96,20 105,28 106,38 C92,35 84,39 78,46 C86,52 94,60 95,69 Z" fill="url(#q4HatRed)" stroke="#7f1d1d" stroke-width="1.5" stroke-linejoin="round"/>
+                        <!-- Highlight fold -->
+                        <path d="M35,58 C38,38 56,24 78,24" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="3" stroke-linecap="round"/>
+                        <!-- Fluffy white brim -->
+                        <rect x="13" y="62" width="88" height="22" rx="11" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                        <circle cx="24" cy="70" r="8" fill="#ffffff"/>
+                        <circle cx="44" cy="67" r="9" fill="#ffffff"/>
+                        <circle cx="67" cy="67" r="9" fill="#ffffff"/>
+                        <circle cx="88" cy="70" r="8" fill="#ffffff"/>
+                        <!-- Pom-pom -->
+                        <circle cx="105" cy="40" r="11" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+                    </svg>
+                </span>
+            </a>
+        </div>
         <nav>
             <ul class="navigation animate">
-                <li><a href="" data-toggle="modal" data-target="#modal-about-us">About Us</a></li>
-                <li><a href="" data-toggle="modal" data-target="#modal-services">Services</a></li>
-                <li><a href="" data-toggle="modal" data-target="#modal-contact-us">Contact</a></li>
-                <li><a href="usf3.html" style="color: var(--warning); font-weight: bold;">USF 3.0</a></li>
+                <li>
+                    <a href="" data-toggle="modal" data-target="#modal-about-us" class="ice-menu-item">
+                        <span class="menu-frost-sheen" aria-hidden="true"></span>
+                        About Us
+                        <svg class="menu-icicles" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M4,0 L9,10 L14,0 L28,0 L33,8 L38,0 L56,0 L62,11 L68,0 L84,0 L89,8 L94,0 Z" fill="rgba(224,247,255,0.9)" stroke="rgba(255,255,255,0.95)" stroke-width="0.8"/>
+                        </svg>
+                    </a>
+                </li>
+                <li>
+                    <a href="" data-toggle="modal" data-target="#modal-services" class="ice-menu-item">
+                        <span class="menu-frost-sheen" aria-hidden="true"></span>
+                        Services
+                        <svg class="menu-icicles" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M6,0 L11,9 L16,0 L36,0 L41,11 L46,0 L66,0 L71,8 L76,0 L88,0 L93,9 L97,0 Z" fill="rgba(224,247,255,0.9)" stroke="rgba(255,255,255,0.95)" stroke-width="0.8"/>
+                        </svg>
+                    </a>
+                </li>
+                <li>
+                    <a href="" data-toggle="modal" data-target="#modal-contact-us" class="ice-menu-item">
+                        <span class="menu-frost-sheen" aria-hidden="true"></span>
+                        Contact
+                        <svg class="menu-icicles" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M5,0 L10,10 L15,0 L30,0 L36,8 L41,0 L60,0 L65,11 L70,0 L86,0 L91,8 L95,0 Z" fill="rgba(224,247,255,0.9)" stroke="rgba(255,255,255,0.95)" stroke-width="0.8"/>
+                        </svg>
+                    </a>
+                </li>
+                <li>
+                    <a href="usf3.html" class="ice-menu-item ice-menu-gold" style="font-weight: bold;">
+                        <span class="menu-frost-sheen" aria-hidden="true"></span>
+                        USF 3.0
+                        <svg class="menu-icicles" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true">
+                            <path d="M8,0 L13,9 L18,0 L40,0 L45,11 L50,0 L72,0 L77,9 L82,0 L90,0 L94,7 L98,0 Z" fill="rgba(224,247,255,0.9)" stroke="rgba(255,255,255,0.95)" stroke-width="0.8"/>
+                        </svg>
+                    </a>
+                </li>
             </ul>
         </nav>
     </header>
@@ -257,6 +334,104 @@
         </div>
     </footer>
 </div>
+
+<!-- Breakable Side Ice Formations -->
+<div class="holiday-side-ice-layer">
+    <button type="button" class="side-ice-chunk side-left ice-left-top" data-ice-hint="Click to crack" aria-label="Breakable ice chunk on left side">
+        <svg viewBox="0 0 90 130">
+            <defs>
+                <linearGradient id="iceSideL1" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+                    <stop offset="55%" stop-color="#bae6fd" stop-opacity="0.78"/>
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.65"/>
+                </linearGradient>
+            </defs>
+            <polygon points="0,8 48,16 74,46 58,92 22,122 0,114" fill="url(#iceSideL1)" stroke="#ffffff" stroke-width="2"/>
+            <polygon points="0,16 42,24 54,50 28,84 0,78" fill="rgba(255,255,255,0.34)"/>
+            <polyline points="8,12 46,19 70,46" fill="none" stroke="rgba(255,255,255,0.95)" stroke-width="2.5" stroke-linecap="round"/>
+            <g class="ice-cracks" stroke="#0B3A75" stroke-opacity="0.55" stroke-width="1.6" fill="none" stroke-linecap="round">
+                <path d="M56,42 L34,54 L42,74 L18,92 M34,54 L14,42"/>
+            </g>
+        </svg>
+    </button>
+
+    <button type="button" class="side-ice-chunk side-left ice-left-mid" data-ice-hint="Click to crack" aria-label="Breakable ice crystal on left side">
+        <svg viewBox="0 0 100 145">
+            <defs>
+                <linearGradient id="iceSideL2" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f0f9ff" stop-opacity="0.92"/>
+                    <stop offset="50%" stop-color="#7dd3fc" stop-opacity="0.72"/>
+                    <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.55"/>
+                </linearGradient>
+            </defs>
+            <polygon points="0,10 62,22 88,68 64,116 26,138 0,126" fill="url(#iceSideL2)" stroke="#ffffff" stroke-width="2"/>
+            <polygon points="0,34 52,42 74,72 34,110 0,98" fill="rgba(255,255,255,0.28)"/>
+            <polyline points="12,18 58,26 82,66" fill="none" stroke="rgba(255,255,255,0.92)" stroke-width="2.2" stroke-linecap="round"/>
+            <g class="ice-cracks" stroke="#0B3A75" stroke-opacity="0.55" stroke-width="1.8" fill="none" stroke-linecap="round">
+                <path d="M74,64 L44,72 L52,98 L20,116 M44,72 L22,50 M44,72 L10,82"/>
+            </g>
+        </svg>
+    </button>
+
+    <button type="button" class="side-ice-chunk side-left ice-left-low" data-ice-hint="Click to crack" aria-label="Breakable ice chunk near bottom left">
+        <svg viewBox="0 0 84 115">
+            <polygon points="0,6 44,18 68,52 46,96 14,110 0,102" fill="url(#iceSideL1)" stroke="#ffffff" stroke-width="2"/>
+            <polygon points="0,24 38,32 52,58 20,86 0,76" fill="rgba(255,255,255,0.32)"/>
+            <g class="ice-cracks" stroke="#0B3A75" stroke-opacity="0.55" stroke-width="1.6" fill="none" stroke-linecap="round">
+                <path d="M52,48 L28,56 L38,80 L10,94 M28,56 L8,40"/>
+            </g>
+        </svg>
+    </button>
+
+    <button type="button" class="side-ice-chunk side-right ice-right-top" data-ice-hint="Click to crack" aria-label="Breakable ice chunk on right side">
+        <svg viewBox="0 0 90 130">
+            <defs>
+                <linearGradient id="iceSideR1" x1="1" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92"/>
+                    <stop offset="55%" stop-color="#bae6fd" stop-opacity="0.78"/>
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.65"/>
+                </linearGradient>
+            </defs>
+            <polygon points="90,8 42,16 16,48 32,94 68,122 90,114" fill="url(#iceSideR1)" stroke="#ffffff" stroke-width="2"/>
+            <polygon points="90,18 48,26 36,54 62,88 90,78" fill="rgba(255,255,255,0.34)"/>
+            <polyline points="82,12 44,19 20,46" fill="none" stroke="rgba(255,255,255,0.95)" stroke-width="2.5" stroke-linecap="round"/>
+            <g class="ice-cracks" stroke="#0B3A75" stroke-opacity="0.55" stroke-width="1.6" fill="none" stroke-linecap="round">
+                <path d="M34,42 L56,56 L48,78 L72,94 M56,56 L76,42"/>
+            </g>
+        </svg>
+    </button>
+
+    <button type="button" class="side-ice-chunk side-right ice-right-mid" data-ice-hint="Click to crack" aria-label="Breakable ice crystal on right side">
+        <svg viewBox="0 0 100 145">
+            <defs>
+                <linearGradient id="iceSideR2" x1="1" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#f0f9ff" stop-opacity="0.92"/>
+                    <stop offset="50%" stop-color="#7dd3fc" stop-opacity="0.72"/>
+                    <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.55"/>
+                </linearGradient>
+            </defs>
+            <polygon points="100,12 38,24 12,68 36,118 74,138 100,126" fill="url(#iceSideR2)" stroke="#ffffff" stroke-width="2"/>
+            <polygon points="100,34 48,44 26,72 66,110 100,98" fill="rgba(255,255,255,0.28)"/>
+            <polyline points="88,18 42,26 18,66" fill="none" stroke="rgba(255,255,255,0.92)" stroke-width="2.2" stroke-linecap="round"/>
+            <g class="ice-cracks" stroke="#0B3A75" stroke-opacity="0.55" stroke-width="1.8" fill="none" stroke-linecap="round">
+                <path d="M26,64 L56,72 L48,98 L80,116 M56,72 L78,50 M56,72 L88,82"/>
+            </g>
+        </svg>
+    </button>
+
+    <button type="button" class="side-ice-chunk side-right ice-right-low" data-ice-hint="Click to crack" aria-label="Breakable ice chunk near bottom right">
+        <svg viewBox="0 0 84 115">
+            <polygon points="84,6 40,18 16,52 38,96 70,110 84,102" fill="url(#iceSideR1)" stroke="#ffffff" stroke-width="2"/>
+            <polygon points="84,24 46,32 32,58 64,86 84,76" fill="rgba(255,255,255,0.32)"/>
+            <g class="ice-cracks" stroke="#0B3A75" stroke-opacity="0.55" stroke-width="1.6" fill="none" stroke-linecap="round">
+                <path d="M32,48 L56,56 L46,80 L74,94 M56,56 L76,40"/>
+            </g>
+        </svg>
+    </button>
+</div>
+
+<button type="button" id="holiday-refreeze-btn" title="Restore holiday ice">❄️ Refreeze Ice</button>
+<canvas id="holiday-ice-canvas" aria-hidden="true"></canvas>
 
 <!-- WhatsApp Live Chat Widget -->
 <!-- <a href="https://wa.me/2349045936806" class="whatsapp-float" target="_blank" title="Chat with us on WhatsApp">
@@ -519,6 +694,7 @@
 <script src="assets/js/jquery.countdown.min.js"></script>
 <script src="assets/js/blockrain.jquery.min.js"></script>
 <script src="assets/js/custom.js"></script>
+<script src="assets/js/holiday-ice.js"></script>
 
 <script>
     window.BlockrainThemes = {

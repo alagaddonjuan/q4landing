@@ -1,0 +1,471 @@
+/* ==========================================================================
+   Q4I Holiday Ice Theme — Iced Logo, Breakable Ice Menus & Side Ice Shelves
+   ========================================================================== */
+
+/* Full-screen Canvas for Falling Snow & Shattered Ice Shards */
+#holiday-ice-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 960;
+}
+
+/* --------------------------------------------------------------------------
+   1. Iced Brand Logo & Santa Cap
+   -------------------------------------------------------------------------- */
+.q4-iced-logo-wrap {
+    position: relative;
+    display: inline-block;
+    line-height: 0;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.q4-iced-logo-wrap img {
+    display: block;
+    transition: transform 0.25s ease, filter 0.35s ease;
+}
+
+.q4-iced-logo-wrap:hover img {
+    transform: scale(1.03);
+}
+
+/* Santa cap anchored to the upper-left corner of the blue Q inside color@6x.png */
+.q4-santa-cap {
+    position: absolute;
+    top: 3%;
+    left: -5%;
+    width: 44%;
+    height: auto;
+    z-index: 4;
+    pointer-events: none;
+    transform: rotate(-16deg);
+    transform-origin: 55% 85%;
+    filter: drop-shadow(0 3px 5px rgba(11, 58, 117, 0.28));
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.q4-iced-logo-wrap:hover .q4-santa-cap {
+    transform: rotate(-11deg) translateY(-2px);
+}
+
+/* Translucent frost glaze & icicles hugging the Q4 logo silhouette */
+.q4-logo-frost {
+    position: absolute;
+    left: 2.5%;
+    top: 26.5%;
+    width: 93%;
+    height: 49%;
+    z-index: 3;
+    pointer-events: none;
+    transition: opacity 0.35s ease, transform 0.25s ease;
+}
+
+.q4-iced-logo-wrap.logo-frost-cracked .q4-logo-frost {
+    opacity: 0.48;
+}
+
+.q4-iced-logo-wrap.logo-frost-broken .q4-logo-frost {
+    opacity: 0.14;
+}
+
+/* --------------------------------------------------------------------------
+   2. Iced Navigation Menus (Header)
+   -------------------------------------------------------------------------- */
+.page-wrapper header nav .navigation li {
+    margin-left: 8px;
+    vertical-align: middle;
+}
+
+.page-wrapper header nav .navigation li a.ice-menu-item {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 15px !important;
+    border-radius: 9px 12px 8px 11px;
+    color: #0B3A75 !important;
+    background: linear-gradient(
+        135deg,
+        rgba(240, 250, 255, 0.92) 0%,
+        rgba(186, 238, 255, 0.72) 52%,
+        rgba(232, 248, 255, 0.88) 100%
+    );
+    border: 1.5px solid rgba(255, 255, 255, 0.96);
+    box-shadow:
+        0 5px 14px rgba(8, 120, 248, 0.18),
+        0 1px 0 rgba(125, 211, 252, 0.75),
+        inset 0 2px 5px rgba(255, 255, 255, 0.95),
+        inset 0 -3px 7px rgba(34, 199, 248, 0.32);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+    transition:
+        transform 0.22s ease,
+        box-shadow 0.25s ease,
+        background 0.3s ease,
+        border-color 0.3s ease;
+    overflow: visible;
+    pointer-events: auto;
+}
+
+.page-wrapper header nav .navigation li a.ice-menu-item.ice-menu-gold {
+    color: #9A3412 !important;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 251, 235, 0.92) 0%,
+        rgba(186, 238, 255, 0.7) 55%,
+        rgba(254, 243, 199, 0.85) 100%
+    );
+}
+
+/* Snow crust along top edge of each ice menu block */
+.page-wrapper header nav .navigation li a.ice-menu-item::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    left: 10%;
+    right: 12%;
+    height: 6px;
+    border-radius: 6px 8px 3px 4px;
+    background: linear-gradient(180deg, #ffffff 0%, rgba(224, 242, 254, 0.92) 100%);
+    box-shadow: 0 1px 3px rgba(11, 58, 117, 0.12);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+/* Tiny crystalline icicles hanging off bottom of each ice menu block */
+.page-wrapper header nav .navigation li a.ice-menu-item .menu-icicles {
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    bottom: -9px;
+    height: 10px;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Glossy frost sheen inside the menu block */
+.page-wrapper header nav .navigation li a.ice-menu-item .menu-frost-sheen {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+        118deg,
+        transparent 20%,
+        rgba(255, 255, 255, 0.65) 38%,
+        transparent 52%
+    );
+    opacity: 0.7;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
+
+.page-wrapper header nav .navigation li a.ice-menu-item:hover {
+    transform: translateY(-2px);
+    box-shadow:
+        0 8px 20px rgba(8, 120, 248, 0.26),
+        inset 0 2px 6px rgba(255, 255, 255, 1),
+        inset 0 -3px 8px rgba(34, 199, 248, 0.42);
+}
+
+/* Brief shake right as ice shatters */
+@keyframes q4-ice-shake {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    20% { transform: translate(-3px, 1px) rotate(-2deg); }
+    45% { transform: translate(3px, -1px) rotate(2deg); }
+    70% { transform: translate(-2px, 1px) rotate(-1deg); }
+    100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.ice-shattering {
+    animation: q4-ice-shake 0.28s ease-out;
+}
+
+/* After menu ice is broken: clean crisp nav pill with faint frost memory */
+.page-wrapper header nav .navigation li a.ice-menu-item.ice-broken {
+    background: rgba(255, 255, 255, 0.82);
+    border-color: rgba(8, 120, 248, 0.22);
+    box-shadow: 0 2px 8px rgba(11, 58, 117, 0.08);
+    text-shadow: none;
+}
+
+.page-wrapper header nav .navigation li a.ice-menu-item.ice-broken.ice-menu-gold {
+    color: var(--warning) !important;
+    background: rgba(255, 255, 255, 0.88);
+    border-color: rgba(245, 158, 11, 0.35);
+}
+
+.page-wrapper header nav .navigation li a.ice-menu-item.ice-broken::before,
+.page-wrapper header nav .navigation li a.ice-menu-item.ice-broken .menu-icicles,
+.page-wrapper header nav .navigation li a.ice-menu-item.ice-broken .menu-frost-sheen {
+    opacity: 0;
+    transform: translateY(4px) scale(0.85);
+}
+
+/* --------------------------------------------------------------------------
+   3. Breakable Side Ice Blocks
+   -------------------------------------------------------------------------- */
+.holiday-side-ice-layer {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 950;
+}
+
+.side-ice-chunk {
+    position: fixed;
+    pointer-events: auto;
+    cursor: pointer;
+    padding: 0;
+    border: none;
+    background: transparent;
+    outline: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, filter 0.22s ease;
+    filter: drop-shadow(0 6px 14px rgba(8, 120, 248, 0.22));
+}
+
+.side-ice-chunk:hover {
+    transform: scale(1.06);
+    filter: drop-shadow(0 8px 18px rgba(34, 199, 248, 0.38));
+}
+
+.side-ice-chunk:active {
+    transform: scale(0.95);
+}
+
+.side-ice-chunk svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+.side-ice-chunk .ice-cracks {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.side-ice-chunk.is-cracked .ice-cracks {
+    opacity: 1;
+}
+
+.side-ice-chunk.is-cracked {
+    filter: drop-shadow(0 5px 12px rgba(8, 120, 248, 0.28)) brightness(1.04);
+}
+
+.side-ice-chunk.is-shattered {
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(1.18);
+}
+
+/* Subtle hint label on hover */
+.side-ice-chunk::after {
+    content: attr(data-ice-hint);
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%) scale(0.92);
+    background: rgba(11, 58, 117, 0.88);
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+    padding: 4px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+.side-ice-chunk.side-left::after {
+    left: calc(100% + 6px);
+}
+
+.side-ice-chunk.side-right::after {
+    right: calc(100% + 6px);
+}
+
+.side-ice-chunk:hover::after {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+}
+
+/* Left side placements */
+.ice-left-top {
+    left: -6px;
+    top: 23%;
+    width: 82px;
+    height: 120px;
+}
+
+.ice-left-mid {
+    left: -8px;
+    top: 48%;
+    width: 96px;
+    height: 138px;
+}
+
+.ice-left-low {
+    left: -4px;
+    bottom: 13%;
+    width: 78px;
+    height: 110px;
+}
+
+/* Right side placements */
+.ice-right-top {
+    right: -6px;
+    top: 21%;
+    width: 86px;
+    height: 124px;
+}
+
+.ice-right-mid {
+    right: -8px;
+    top: 46%;
+    width: 94px;
+    height: 136px;
+}
+
+.ice-right-low {
+    right: -4px;
+    bottom: 14%;
+    width: 76px;
+    height: 108px;
+}
+
+/* --------------------------------------------------------------------------
+   4. Discreet Refreeze Control (appears after user starts breaking ice)
+   -------------------------------------------------------------------------- */
+#holiday-refreeze-btn {
+    position: fixed;
+    left: 22px;
+    bottom: 84px;
+    z-index: 980;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid rgba(8, 120, 248, 0.28);
+    background: rgba(255, 255, 255, 0.9);
+    color: #0B3A75;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    box-shadow: 0 6px 16px rgba(11, 58, 117, 0.14);
+    backdrop-filter: blur(6px);
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(10px);
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease, background 0.2s ease;
+}
+
+#holiday-refreeze-btn.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+#holiday-refreeze-btn:hover {
+    background: #e0f2fe;
+}
+
+/* --------------------------------------------------------------------------
+   5. Responsive Adjustments
+   -------------------------------------------------------------------------- */
+@media (max-width: 1199px) {
+    .ice-left-top,
+    .ice-right-top {
+        width: 64px;
+        height: 94px;
+    }
+    .ice-left-mid,
+    .ice-right-mid {
+        width: 72px;
+        height: 104px;
+    }
+    .ice-left-low,
+    .ice-right-low {
+        width: 60px;
+        height: 86px;
+    }
+}
+
+@media (max-width: 767px) {
+    .page-wrapper header {
+        padding: 1rem 0.9rem !important;
+    }
+
+    .brand img {
+        max-height: 64px !important;
+    }
+
+    .page-wrapper header nav .navigation {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 6px;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+    }
+
+    .page-wrapper header nav .navigation li {
+        margin-left: 0;
+    }
+
+    .page-wrapper header nav .navigation li a.ice-menu-item {
+        padding: 5px 9px !important;
+        font-size: 10.5px !important;
+        border-radius: 7px;
+    }
+
+    /* Keep side ice compact along outer screen edges on mobile */
+    .ice-left-mid,
+    .ice-right-mid {
+        display: none;
+    }
+
+    .ice-left-top {
+        top: 17%;
+        width: 44px;
+        height: 68px;
+    }
+
+    .ice-right-top {
+        top: 17%;
+        width: 44px;
+        height: 68px;
+    }
+
+    .ice-left-low,
+    .ice-right-low {
+        bottom: 16%;
+        width: 42px;
+        height: 62px;
+    }
+
+    .side-ice-chunk::after {
+        display: none;
+    }
+
+    #holiday-refreeze-btn {
+        left: 12px;
+        bottom: 96px;
+        font-size: 10px;
+        padding: 6px 10px;
+    }
+}
