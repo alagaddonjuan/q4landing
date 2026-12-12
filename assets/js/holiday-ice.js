@@ -78,39 +78,40 @@
     }
 
     var SHARD_COLORS = [
-        'rgba(224, 247, 255, 0.92)',
-        'rgba(186, 230, 253, 0.88)',
-        'rgba(125, 211, 252, 0.82)',
-        'rgba(56, 189, 248, 0.68)',
-        'rgba(255, 255, 255, 0.94)'
+        'rgba(224, 247, 255, 0.96)',
+        'rgba(186, 230, 253, 0.94)',
+        'rgba(125, 211, 252, 0.9)',
+        'rgba(56, 189, 248, 0.82)',
+        'rgba(255, 255, 255, 0.97)'
     ];
 
     /**
-     * Spawn ice shards from a target element's bounding box and drop them to the footer.
+     * Spawn ice shards from a target element's bounding box and drop them onto the footer.
      */
-    function spawnIceShards(rect, count, power) {
+    function spawnIceShards(rect, count, power, vxBias) {
         var footer = getFooterBounds();
         var strength = power || 1;
+        var bias = vxBias || 0;
 
         for (var i = 0; i < count; i++) {
             if (shards.length >= MAX_SHARDS) {
                 shards.shift();
             }
-            var size = rand(4.5, 11.5) * (0.85 + strength * 0.2);
-            var startX = rect.left + rand(0.1, 0.9) * rect.width;
+            var size = rand(6, 14.5) * (0.85 + strength * 0.18);
+            var startX = rect.left + rand(0.15, 0.85) * rect.width;
             var startY = rect.top + rand(0.15, 0.85) * rect.height;
 
-            // Land either right along the top rim of the footer or the bottom edge of the footer
-            var landBand = Math.random() < 0.45
-                ? footer.top + rand(2, 16)
-                : height - rand(6, 20);
+            // Land along the footer area so shards visibly collect at the bottom
+            var landBand = Math.random() < 0.55
+                ? footer.top + rand(2, 18)
+                : height - rand(6, 22);
 
             shards.push({
                 x: startX,
                 y: startY,
-                vx: rand(-3.4, 3.4) * strength,
-                vy: rand(-2.8, 1.2) * strength,
-                gravity: rand(0.32, 0.48),
+                vx: (rand(-3.2, 3.2) + bias) * strength,
+                vy: rand(-5.2, -0.8) * strength,
+                gravity: rand(0.32, 0.46),
                 rot: rand(0, Math.PI * 2),
                 vrot: rand(-0.18, 0.18),
                 size: size,
@@ -120,7 +121,7 @@
                 bounces: 0,
                 settled: false,
                 life: 0,
-                maxSettledLife: rand(260, 420),
+                maxSettledLife: rand(420, 620),
                 alpha: 1
             });
         }
@@ -168,16 +169,30 @@
         ctx.lineWidth = 1;
         ctx.stroke();
 
-        // Subtle cyan inner facet edge so ice stands out on light #F8FAFC background
-        ctx.strokeStyle = 'rgba(8, 120, 248, 0.28)';
-        ctx.lineWidth = 0.6;
+        // Crisp icy outline so shards stand out against both #F8FAFC and the footer
+        ctx.strokeStyle = 'rgba(11, 58, 117, 0.45)';
+        ctx.lineWidth = 0.9;
         ctx.stroke();
 
         ctx.restore();
     }
 
     function tick() {
-        ctx.clearRect(0, 0, width, height);
+        var currentDpr = Math.min(window.devicePixelRatio || 1, 2);
+        if (
+            width !== window.innerWidth ||
+            height !== window.innerHeight ||
+            dpr !== currentDpr ||
+            canvas.width !== Math.floor(window.innerWidth * currentDpr) ||
+            canvas.height !== Math.floor(window.innerHeight * currentDpr)
+        ) {
+            resizeCanvas();
+        }
+
+        // Always clear the entire backing store using identity transform to avoid DPI edge traces
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
         // Update & draw ambient snowflakes
         for (var i = 0; i < snowflakes.length; i++) {
@@ -254,7 +269,7 @@
 
         if (menuLink.dataset.iceBroken === 'true') {
             // Already broken: spawn a tiny celebratory frost puff without delaying click
-            spawnIceShards(menuLink.getBoundingClientRect(), 4, 0.6);
+            spawnIceShards(menuLink.getBoundingClientRect(), 4, 0.6, -1.5);
             return;
         }
 
@@ -269,7 +284,7 @@
         updateRefreezeVisibility();
 
         menuLink.classList.add('ice-shattering');
-        spawnIceShards(menuLink.getBoundingClientRect(), 18, 1.05);
+        spawnIceShards(menuLink.getBoundingClientRect(), 18, 1.05, -1.8);
 
         window.setTimeout(function () {
             menuLink.classList.add('ice-broken');
@@ -304,6 +319,7 @@
             if (chunk.classList.contains('is-shattered')) return;
 
             var rect = chunk.getBoundingClientRect();
+            var inwardBias = chunk.classList.contains('side-left') ? 5.2 : -5.2;
             chunk.classList.remove('ice-shattering');
             void chunk.offsetWidth;
             chunk.classList.add('ice-shattering');
@@ -311,12 +327,12 @@
             if (!chunk.classList.contains('is-cracked')) {
                 chunk.classList.add('is-cracked');
                 chunk.setAttribute('data-ice-hint', 'Click to shatter!');
-                spawnIceShards(rect, 9, 0.85);
+                spawnIceShards(rect, 9, 0.9, inwardBias);
             } else {
                 chunk.classList.add('is-shattered');
                 brokenCount++;
                 updateRefreezeVisibility();
-                spawnIceShards(rect, 24, 1.25);
+                spawnIceShards(rect, 24, 1.2, inwardBias);
             }
         });
     }
@@ -335,14 +351,14 @@
 
             if (!icedLogoWrap.classList.contains('logo-frost-cracked')) {
                 icedLogoWrap.classList.add('logo-frost-cracked');
-                spawnIceShards(rect, 8, 0.8);
+                spawnIceShards(rect, 8, 0.85, 2.8);
             } else if (!icedLogoWrap.classList.contains('logo-frost-broken')) {
                 icedLogoWrap.classList.add('logo-frost-broken');
                 brokenCount++;
                 updateRefreezeVisibility();
-                spawnIceShards(rect, 16, 1.05);
+                spawnIceShards(rect, 16, 1.05, 2.8);
             } else {
-                spawnIceShards(rect, 5, 0.65);
+                spawnIceShards(rect, 5, 0.7, 2.2);
             }
         });
     }
